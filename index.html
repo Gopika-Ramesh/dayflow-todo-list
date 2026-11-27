@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A clean and simple task manager to organize your day.">
+  <title>DayFlow — To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="DayFlow home"><span class="brand-mark">✓</span> dayflow</a>
+      <span class="today" id="todayLabel"></span>
+    </header>
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">YOUR PERSONAL SPACE</p>
+        <h1>Make today <span>count.</span></h1>
+        <p class="subtitle">A little progress each day adds up to big results.</p>
+      </div>
+      <div class="progress-card">
+        <div class="progress-copy"><span>Daily progress</span><strong id="progressText">0%</strong></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <small id="progressDetail">0 of 0 tasks completed</small>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR TASKS</p><h2>Stay on track</h2></div>
+        <span class="task-count" id="taskCount">0 tasks</span>
+      </div>
+
+      <form class="add-form" id="taskForm">
+        <label class="sr-only" for="taskInput">Enter a task</label>
+        <span class="plus">＋</span>
+        <input id="taskInput" type="text" placeholder="What do you need to get done?" maxlength="100" autocomplete="off" required>
+        <select id="priorityInput" aria-label="Task priority">
+          <option value="normal">Normal</option>
+          <option value="high">High priority</option>
+          <option value="low">Low priority</option>
+        </select>
+        <button type="submit">Add task <span>↗</span></button>
+      </form>
+
+      <nav class="filters" aria-label="Filter tasks">
+        <button class="filter active" data-filter="all">All <span id="allCount">0</span></button>
+        <button class="filter" data-filter="active">In progress <span id="activeCount">0</span></button>
+        <button class="filter" data-filter="completed">Completed <span id="completedCount">0</span></button>
+      </nav>
+
+      <div class="task-list" id="taskList" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">✦</div>
+        <h3>Nothing on your list yet</h3>
+        <p>Add your first task above and make a great start.</p>
+      </div>
+      <footer class="list-footer">
+        <span id="remainingText">You're all caught up.</span>
+        <button id="clearCompleted" class="clear-btn" type="button">Clear completed</button>
+      </footer>
+    </section>
+    <p class="bottom-note">Designed to help you focus on what matters. <span>✦</span></p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
